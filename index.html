@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ALLERGY SCAN</title>
+<style>
+body{
+margin:0;
+font-family:Arial Black, sans-serif;
+background:black;
+color:white;
+}
+header{
+padding:80px 20px;
+text-align:center;
+font-size:4em;
+background:radial-gradient(circle,red,black);
+animation:pulse 2s infinite;
+letter-spacing:4px;
+}
+@keyframes pulse{
+0%{text-shadow:0 0 10px red;}
+50%{text-shadow:0 0 30px orange;}
+100%{text-shadow:0 0 10px red;}
+}
+section{
+padding:60px 20px;
+border-bottom:1px solid #222;
+}
+h2{
+color:#ff2e2e;
+font-size:2.2em;
+}
+.card{
+background:#111;
+padding:20px;
+margin:15px 0;
+border-left:5px solid red;
+}
+.highlight{color:yellow;font-weight:bold;}
+.team{text-align:center;font-size:1.6em;padding:20px;}
+</style>
+</head>
+<body>
+
+<header>ALLERGY SCAN</header>
+
+<div class="team">
+Created by: Yael Rabinovitz • Lizzy Stern • Temima Steiner
+</div>
+
+<section>
+<h2>📌 BACKGROUND + MARKET RESEARCH</h2>
+<p>Source: foodallergyinstitute.com</p>
+<p>1 in 13 Americans have food allergies. One of these individuals, Temima, experienced a severe allergic reaction due to misinformation about ingredients in food.</p>
+<p>She consumed something she was allergic to, leading to <span class="highlight">anaphylaxis</span> and emergency hospitalization.</p>
+<p>Market size: every individual with allergies and parents of children with allergies.</p>
+<p>Food allergies occur when the immune system mistakenly identifies food proteins as harmful, triggering reactions ranging from hives to life-threatening anaphylaxis or death.</p>
+<p>End users: anyone with food allergies globally.</p>
+</section>
+
+<section>
+<h2>🧠 EMPATHIZE</h2>
+<div class="card">Interview 1: User struggles with foreign language labels and mistrust of restaurant staff.</div>
+<div class="card">Interview 2: User experiences anxiety when eating outside trusted environments.</div>
+<p>Survey insight: users struggle most when traveling internationally or reading unclear ingredient lists.</p>
+<p>Frustrations: language barriers, missing allergen labels, misinformation.</p>
+<p>Current solutions: reading packages + asking staff.</p>
+<p>Gaps: foreign packaging inconsistencies + app databases lacking global imports.</p>
+</section>
+
+<section>
+<h2>🎯 DEFINE</h2>
+<p><b>Thesis:</b> A portable allergy scanning device that reads barcodes and instantly informs users of allergens to prevent life-threatening reactions.</p>
+<p><b>Problem:</b> People accidentally consume allergens due to misinformation or lack of ingredient transparency.</p>
+<p><b>Target user:</b> Anyone with food allergies.</p>
+<p><b>Design goals:</b> Small handheld scanner that lights up and speaks allergens after scanning a barcode.</p>
+</section>
+
+<section>
+<h2>💡 BRAINSTORMING</h2>
+<div class="card">1. Allergy Scan (final): barcode scanner device for instant allergen detection</div>
+<div class="card">2. SafeLabel Checker: manual product search system</div>
+<div class="card">3. Allergy Alert App: stores allergies and warns users</div>
+<p>Final decision: Allergy Scan chosen for speed, portability, and offline use.</p>
+</section>
+
+<section>
+<h2>🏁 FINAL IDEA</h2>
+<p>ALLERGY SCAN is a compact offline barcode scanning device that instantly announces allergens in food products worldwide.</p>
+</section>
+
+<section>
+<h2>⚠️ COMMON ALLERGENS</h2>
+<p>Milk • Eggs • Peanuts • Tree Nuts • Soy • Wheat • Sesame</p>
+</section>
+
+<section>
+<h2>📦 PRODUCT DATABASE (EXAMPLES)</h2>
+<p>Bamba → Peanuts, Soy</p>
+<p>Bissli → Wheat</p>
+<p>Oreos → Wheat, Soy</p>
+<p>Reese’s → Peanuts, Milk, Soy</p>
+<p>Snickers → Peanuts, Milk, Egg</p>
+<p>Rolos → Milk, Soy</p>
+<p>Twix → Milk, Wheat, Soy (may contain peanuts/tree nuts)</p>
+<p>M&M → Milk, Wheat, Soy</p>
+<p>Kit Kat → Milk, Wheat, Soy</p>
+</section>
+
+<section>
+<h2>⚙️ DESIGN COMPONENTS</h2>
+<p>ESP32 • 1D Mini Barcode Scanner • DFPlayer Mini • 8Ω Speaker • 3.7V LiPo Battery • TP4056 Charging Board • MicroSD Card • Logic Level Shifter • On/Off Switch • Push Button • Jumper Wires • Breadboard</p>
+</section>
+
+<section>
+<h2>💰 COST BREAKDOWN</h2>
+<p>ESP32 – $10</p>
+<p>Barcode Scanner – $43</p>
+<p>DFPlayer Mini – $8</p>
+<p>Speaker – $9</p>
+<p>Battery – $8</p>
+<p>TP4056 – $5</p>
+<p>MicroSD – $10</p>
+<p>Level Shifter – $7</p>
+<p>Switch – $10</p>
+<p>Button – $9</p>
+<p>Jumper wires + breadboard – $0</p>
+</section>
+
+<section>
+<h2>🧪 PERSONAL EXPERIENCE INSIGHTS</h2>
+<p><b>Early allergy discovery:</b> 3 months old – reaction to animal fur, hives and swelling.</p>
+<p>1 year old – allergic reaction to sushi; tested positive for nuts, sesame, fruit.</p>
+<p><b>Daily life:</b> high anxiety when eating out or in unfamiliar environments.</p>
+<p><b>Anaphylaxis experience:</b> At age 11, reaction at barbecue → throat tightening → vomiting → epinephrine injection → EMT response.</p>
+<p><b>Challenges:</b> mistrust of staff, language barriers, unclear labeling, missing translations.</p>
+<p><b>Current tools:</b> ingredient lists + asking staff (unreliable).</p>
+<p><b>Need:</b> faster, clearer, trustworthy system.</p>
+</section>
+
+<section>
+<h2>🔧 ENGINEERING (WIRING LOGIC)</h2>
+<p>Scanner VCC → 5V</p>
+<p>Scanner TX → Level Shifter → ESP32 RX</p>
+<p>DFPlayer RX → ESP32 TX (via resistor)</p>
+<p>Speaker → DFPlayer output</p>
+<p>Battery → TP4056 → Switch → ESP32</p>
+</section>
+
+<section>
+<h2>💻 CODE (EMBEDDED SYSTEM LOGIC)</h2>
+<pre>
+ESP32 reads barcode input
+Matches offline database
+Triggers DFPlayer audio output
+If unknown → error audio
+
+Example mappings:
+Bamba → Peanuts, Soy
+Oreos → Wheat, Soy
+Snickers → Peanuts, Milk, Egg
+</pre>
+</section>
+
+<section>
+<h2>🚀 IMPACT</h2>
+<div class="card">Prevents life-threatening allergic reactions</div>
+<div class="card">Works without internet</div>
+<div class="card">Supports global users and travelers</div>
+<div class="card">Reduces misinformation risk</div>
+</section>
+
+<footer>
+ALLERGY SCAN • BUILT TO SAVE LIVES
+</footer>
+
+</body>
+</html>
